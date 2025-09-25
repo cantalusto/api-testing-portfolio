@@ -1,0 +1,53 @@
+# Nome do Workflow
+name: API Tests CI
+
+# Gatilhos (Triggers) - Quando o workflow deve rodar
+on:
+  # Roda em pushes para a branch 'main'
+  push:
+    branches: [ main ]
+  # Roda em pull requests direcionados para a branch 'main'
+  pull_request:
+    branches: [ main ]
+  # Permite que você rode este workflow manualmente na aba Actions do GitHub
+  workflow_dispatch:
+
+# Definição dos Jobs
+jobs:
+  # Nome do job
+  run-api-tests:
+    # Máquina virtual onde o job vai rodar
+    runs-on: ubuntu-latest
+
+    # Passos (Steps) que o job vai executar em sequência
+    steps:
+      # 1. Checkout do código do repositório
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Configurar o ambiente Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Use uma versão LTS do Node
+
+      # 3. Instalar as dependências do projeto (Newman)
+      - name: Install dependencies
+        run: npm install
+
+      # 4. Criar a pasta de relatórios para evitar erros
+      - name: Create reports directory
+        run: mkdir -p ./reports
+        
+      # 5. Rodar os testes de API com Newman
+      - name: Run API tests
+        run: npm run test:api
+
+      # 6. (Opcional) Publicar os resultados dos testes
+      # Este passo permite ver um resumo dos testes na interface do Pull Request
+      - name: Publish Test Results
+        uses: actions/upload-artifact@v4
+        if: always() # Garante que o relatório seja publicado mesmo se os testes falharem
+        with:
+          name: junit-reports
+          path: ./reports/junit-report.xml

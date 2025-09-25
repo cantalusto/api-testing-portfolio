@@ -1,0 +1,15 @@
+{
+  "name": "api-tests-portfolio",
+  "version": "1.0.0",
+  "description": "Testes de API para o portfólio",
+  "main": "index.js",
+  "scripts": {
+    "test:api": "newman run ./postman/jsonplaceholder_collection.json -r cli,junit --reporter-junit-export ./reports/junit-report.xml"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "newman": "^6.1.4"
+  }
+}
