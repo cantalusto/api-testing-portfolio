@@ -6,7 +6,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![REST API](https://img.shields.io/badge/REST_API-FF6C37?style=for-the-badge&logo=json&logoColor=white)
 
-![GitHub Actions Status](https://github.com/[cantalusto]/[api-testing-portfolio]/actions/workflows/api-tests.yml/badge.svg)
+![GitHub Actions Status](https://github.com/cantalusto/api-testing-portfolio/actions/workflows/api-tests.yml/badge.svg)
 
 ##  
 
@@ -53,7 +53,7 @@ A suíte de testes em `/postman` executa validações avançadas nos endpoints d
 
 1. **Clone o Repositório:**
 ```bash
-git clone https://github.com/[cantaluso]/api-automation-portfolio.git
+git clone https://github.com/cantaluso/api-automation-portfolio.git
 cd api-automation-portfolio
 ```
 
