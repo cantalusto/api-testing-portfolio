@@ -115,5 +115,3 @@ api-automation-portfolio/
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/cantalusto)
 
 ---
-
-Feito com ❤️ e melhores práticas de automação de testes.
